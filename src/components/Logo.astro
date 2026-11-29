@@ -1,0 +1,58 @@
+---
+// Vector recreation of the H&CO mark (gradient "H" with forward arrow inside an open frame).
+interface Props {
+  size?: number;
+  mono?: boolean;
+  withText?: boolean;
+  class?: string;
+}
+const { size = 40, mono = false, withText = true, class: className } = Astro.props;
+const id = `hco-grad-${Math.random().toString(36).slice(2, 8)}`;
+const fill = mono ? 'currentColor' : `url(#${id})`;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size * (withText ? 1.11 : 0.8)}
+  viewBox={withText ? '370 250 1215 1350' : '370 250 1215 980'}
+  role="img"
+  aria-label="H&CO logo"
+>
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00c2ec"></stop>
+      <stop offset="1" stop-color="#0063a8"></stop>
+    </linearGradient>
+  </defs>
+  <path
+    d={withText
+      ? 'M1563 700 V271 H391 V1577 H1563 V995'
+      : 'M1563 640 V271 H391 V1210 H1563 V1035'}
+    fill="none"
+    stroke={fill}
+    stroke-width="35"
+  ></path>
+  <g fill={fill} transform={withText ? undefined : 'translate(0 -40)'}>
+    <rect x="535" y="390" width="277" height="920"></rect>
+    <polygon points="812,716 1142,716 1142,630 1410,838 1142,1035 1142,958 812,958"></polygon>
+    <polygon points="1142,390 1421,390 1421,677 1142,468"></polygon>
+    <polygon points="1142,1195 1421,987 1421,1310 1142,1310"></polygon>
+  </g>
+  {
+    withText && (
+      <text
+        x="535"
+        y="1572"
+        fill={fill}
+        font-family="Poppins, Arial Black, sans-serif"
+        font-weight="800"
+        font-size="320"
+        textLength="900"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        H&amp;CO
+      </text>
+    )
+  }
+</svg>

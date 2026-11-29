@@ -1,0 +1,2093 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import hcoLogo from '../assets/images/hco-logo.png';
+
+import heroShip from '../assets/images/unsplash-hero-ship.jpg';
+import storyPort from '../assets/images/unsplash-story-port.jpg';
+import storyWarehouse from '../assets/images/unsplash-story-warehouse.jpg';
+import serviceAir from '../assets/images/unsplash-service-air.jpg';
+import serviceOcean from '../assets/images/unsplash-service-ocean.jpg';
+import serviceTruck from '../assets/images/unsplash-service-truck.jpg';
+import serviceWarehouse from '../assets/images/unsplash-service-warehouse.jpg';
+import contactPort from '../assets/images/unsplash-contact-port.jpg';
+import compliancePort from '../assets/images/compliance-port.jpg';
+import strategyHub from '../assets/images/strategy-hub.jpg';
+import team from '../assets/images/team.jpg';
+import portraitKiko from '../assets/images/portrait-kiko.jpg';
+import portraitMika from '../assets/images/portrait-mika.jpg';
+import portraitKean from '../assets/images/portrait-kean.jpg';
+
+const company = {
+  name: 'H&CO. International Logistics Corporation',
+  short: 'H&CO.',
+  tagline: 'Think beyond the border.',
+  intro:
+    'Your trusted partner in end-to-end logistics. We deliver strategic freight forwarding, streamlined customs clearance, and modern warehousing built for enterprise scale.',
+  vision: 'Connecting Trade, Empowering Growth.',
+  mission:
+    'To simplify the complexities of trade, providing the compliance and connection needed to scale without limits—by seeing the supply chain through the eyes of our clients and safeguarding their growth as our own.',
+  address: 'CYA Land and Properties Inc., Pasay City, Philippines 1300',
+  phones: ['+63 2 8631 3318', '+63 998 960 6398'],
+  email: 'sales@hcologistics.com',
+  presidentEmail: 'keerayuth.boonayasurak@hcologistics.com',
+  website: 'https://hcologistics.ph/',
+  facebook: 'https://www.facebook.com/hcologistics',
+};
+
+const nav = [
+  { href: '#story', label: 'Our Story' },
+  { href: '#services', label: 'Services' },
+  { href: '#compliance', label: 'Compliance' },
+  { href: '#lifecycle', label: 'Strategy' },
+  { href: '#team', label: 'Leadership' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const networkBadges = [
+  { code: 'B.O.C.', sub: 'Customs Brokerage' },
+  { code: 'MNL · CEB · DVO', sub: 'Multi-Port Hubs' },
+  { code: 'FDA · BAI · BPI', sub: 'Agency Permits' },
+  { code: 'ECOMEX 2026', sub: 'Official Exhibitor' },
+  { code: '5+ YEARS', sub: 'Enterprise Scale' },
+];
+
+const tickerItems = [
+  'AIR FREIGHT',
+  'OCEAN FREIGHT',
+  'CUSTOMS CLEARANCE',
+  'TECH-WAREHOUSING',
+  'LAND TRANSPORT',
+  'BREAK BULK CARGO',
+  'COMPLIANCE-AS-A-SERVICE',
+];
+
+const coreServices = [
+  {
+    num: '01',
+    title: 'Air & Express Freight',
+    desc: 'Priority air cargo movement, route optimization, and time-critical cross-border delivery across major global trade lanes.',
+    img: serviceAir,
+    alt: 'Wide-body cargo freighter aircraft on airport tarmac',
+    featured: false,
+  },
+  {
+    num: '02',
+    title: 'Ocean Freight & Break Bulk',
+    desc: 'Cost-effective FCL/LCL sea freight and specialized vessel chartering for oversized, heavy-lift, and non-uniform project cargo.',
+    img: serviceOcean,
+    alt: 'Fully loaded ocean container ship navigating shipping lane',
+    featured: true,
+  },
+  {
+    num: '03',
+    title: 'Customs Clearance & Land Transport',
+    desc: 'Licensed B.O.C. brokerage, tariff classification, and specialized inland trucking across Manila, Cebu, and Davao.',
+    img: serviceTruck,
+    alt: 'Heavy-duty container freight truck on highway',
+    featured: false,
+  },
+  {
+    num: '04',
+    title: 'Warehousing & Distribution',
+    desc: 'Modern tech-warehousing, shipment consolidation, and multi-plant commercial distribution built for inventory velocity.',
+    img: serviceWarehouse,
+    alt: 'High-bay logistics warehouse aisle with pallet racking',
+    featured: false,
+  },
+];
+
+const surfaceSteps = [
+  { num: '01', label: 'Container Arrival' },
+  { num: '02', label: 'Customs Clearance' },
+  { num: '03', label: 'Duties & Taxes' },
+  { num: '04', label: 'Product on Shelves' },
+];
+
+const beneath = [
+  {
+    tag: 'Tariffs & FTAs',
+    title: 'Pre-Shipment Planning & Tariffs',
+    text: 'Rigorous HS tariff classification and pre-shipment documentation aligned with trade agreements before cargo ever leaves origin.',
+  },
+  {
+    tag: 'B.O.C. Retainer',
+    title: 'Bureau of Customs (B.O.C.) Compliance',
+    text: 'Proactive navigation of shifting B.O.C. regulations under a Compliance-as-a-Service & Risk Retainer framework.',
+  },
+  {
+    tag: 'FDA · BAI · BPI',
+    title: 'Inter-Agency Permits & Standards',
+    text: 'Direct liaison with Philippine regulatory agencies for phytosanitary, health, safety, and specialized importation clearances.',
+  },
+  {
+    tag: 'MNL · CEB · DVO',
+    title: 'Risk & FX Volatility Mitigation',
+    text: 'Supply chain risk engineering and landed-cost optimization across Manila, Cebu, and Davao regional port hubs.',
+  },
+];
+
+const executionPillars = [
+  {
+    code: '01 / MULTI-MODAL',
+    title: 'Cross-Border Transport',
+    text: 'Synchronized air, ocean, and break bulk freight lanes.',
+  },
+  {
+    code: '02 / HUB NETWORKS',
+    title: 'Strategic Distribution',
+    text: 'Regional placement and tech-warehousing across key hubs.',
+  },
+  {
+    code: '03 / LAST-MILE',
+    title: 'Priority Global Delivery',
+    text: 'End-to-end milestone visibility from vessel to plant site.',
+  },
+];
+
+const lifecycle = [
+  { num: '01', step: 'Discovery', text: 'We embed ourselves in your business model to understand your multi-port and inventory goals.' },
+  { num: '02', step: 'Design', text: 'Custom-tailored importation pathways engineered around your financial and regulatory guardrails.' },
+  { num: '03', step: 'Develop', text: 'Dedicated Business Development, Pricing, and Brokerage aligned under one roof.' },
+  { num: '04', step: 'Launch', text: 'Structured project oversight and end-to-end visibility from vessel charter to plant site.' },
+  { num: '05', step: 'Leverage', text: 'Continuous efficiencies across delivery lanes, asset utilization, and multi-port clearance.' },
+];
+
+const people = [
+  {
+    name: 'Keerayuth "Kiko" Boonayasurak',
+    role: 'President & Chief of Commercial',
+    note: 'Architect of the "Think beyond the border" philosophy and the 5-stage lifecycle commercial model.',
+    img: portraitKiko,
+  },
+  {
+    name: 'Mika Taroy',
+    role: 'Head of Growth & Client Success',
+    note: 'Leads client partnerships and enterprise onboarding with empathy-driven operations.',
+    img: portraitMika,
+  },
+  {
+    name: 'Kean Bolano',
+    role: 'Brokerage Operations, Customs Declarant',
+    note: 'Frontline customs brokerage specialist ensuring swift, compliant B.O.C. clearance.',
+    img: portraitKean,
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<Layout
+  title="H&CO. International Logistics Corporation — Think Beyond The Border"
+  description={company.intro}
+>
+  <!-- Top Bar / Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="H&CO. International Logistics Corporation">
+        <Image src={hcoLogo} alt="H&CO. Logo" width={96} height={113} class="brand-logo" loading="eager" />
+        <span class="brand-meta">
+          <strong>H&amp;CO.</strong>
+          <span>International Logistics</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+
+      <div class="header-right">
+        <div class="social-pills">
+          <a href={company.facebook} target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href={company.website} target="_blank" rel="noopener" aria-label="Website">PH</a>
+          <a href={`mailto:${company.email}`} aria-label="Email">EM</a>
+        </div>
+        <button class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="menu-label">MENU</span>
+          <span class="menu-bars">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide-down Menu Drawer -->
+    <div class="menu-drawer" aria-label="Mobile menu">
+      <div class="container drawer-inner">
+        <div class="drawer-links">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </div>
+        <div class="drawer-contact">
+          <p class="drawer-tag">{company.name}</p>
+          <a href={`mailto:${company.email}`} class="btn btn--brand">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION (Matches reference: ocean container ship photo, bold headline left, red CTA, bottom partner row) -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <Image
+          src={heroShip}
+          alt=""
+          widths={[1200, 2000]}
+          sizes="100vw"
+          loading="eager"
+          class="hero-bg-img"
+        />
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow--light hero-anim" style="--h-delay: 80ms">
+            BEYOND BORDERS, TOWARD POSSIBILITY
+          </span>
+          <h1 class="hero-anim" style="--h-delay: 180ms">
+            THINK BEYOND<br />
+            THE BORDER —<br />
+            SCALE WITHOUT LIMITS
+          </h1>
+          <p class="hero-sub hero-anim" style="--h-delay: 290ms">
+            Strategic freight forwarding, licensed Philippine customs brokerage, and modern
+            tech-warehousing engineered for enterprise scale.
+          </p>
+          <div class="hero-ctas hero-anim" style="--h-delay: 390ms">
+            <a href="#contact" class="btn btn--brand">Get a Quote</a>
+            <a href="#story" class="btn btn--text">
+              Learn More
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Network / Coverage Strip inside Hero -->
+        <div class="hero-partners hero-anim" style="--h-delay: 500ms">
+          <span class="partners-caption">Our Network &amp; Hubs</span>
+          <ul class="partners-list">
+            {
+              networkBadges.map((b) => (
+                <li>
+                  <strong>{b.code}</strong>
+                  <span>{b.sub}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND TICKER BAR -->
+    <div class="brand-ribbon" aria-label="Core capabilities">
+      <div class="ribbon-track">
+        {
+          [...tickerItems, ...tickerItems].map((item) => (
+            <span class="ribbon-item">
+              <b>{item}</b>
+              <i class="plus" aria-hidden="true">+</i>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- OUR STORY SECTION (Matches reference: white grid background, tall port photo on left, headline + secondary photo + text & red CTA on right) -->
+    <section id="story" class="section grid-surface">
+      <div class="container story-grid">
+        <figure class="story-tall reveal-img">
+          <Image
+            src={storyPort}
+            alt="Port gantry cranes loading container vessel at terminal"
+            widths={[600, 1100]}
+            sizes="(max-width: 900px) 92vw, 520px"
+          />
+          <figcaption class="story-badge">
+            <strong>5+</strong>
+            <span>Years Simplifying<br />Global Trade</span>
+          </figcaption>
+        </figure>
+
+        <div class="story-right reveal" style="--delay: 120ms">
+          <span class="eyebrow">OUR STORY</span>
+          <h2>
+            At H&amp;CO., We Are A Trusted Logistics Partner Providing End-To-End Freight Solutions
+          </h2>
+
+          <div class="story-subgrid">
+            <figure class="story-small reveal-img" style="--delay: 180ms">
+              <Image
+                src={storyWarehouse}
+                alt="Modern distribution warehouse interior with pallet racks and inventory"
+                widths={[480, 900]}
+                sizes="(max-width: 700px) 90vw, 340px"
+              />
+            </figure>
+
+            <div class="story-copy">
+              <p>
+                We combine proactive Bureau of Customs compliance, synchronized multi-port clearance
+                across Manila, Cebu, and Davao, and dedicated commercial coordination to turn supply
+                chain complexity into your competitive advantage.
+              </p>
+              <p class="story-vow">
+                <em>"{company.vision} — {company.tagline}"</em>
+              </p>
+              <a href="#compliance" class="btn btn--brand">More About Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SERVICES SECTION (Matches reference: header row + 4 full-bleed edge-to-edge vertical cards 01–04 with card 02 highlighted in solid red) -->
+    <section id="services" class="services-section grid-surface">
+      <div class="container services-header reveal">
+        <div>
+          <span class="eyebrow">OUR SERVICES</span>
+          <h2>
+            Flexible Solutions Tailored To<br />
+            Your Shipping Needs
+          </h2>
+        </div>
+        <p class="services-aside">
+          From global freight forwarding and break bulk chartering to licensed customs brokerage and
+          last-mile delivery excellence.
+        </p>
+      </div>
+
+      <div class="services-strip reveal-stagger">
+        {
+          coreServices.map((s) => (
+            <article class:list={['service-panel', { 'is-featured': s.featured }]}>
+              <div class="panel-bg" aria-hidden="true">
+                <Image
+                  src={s.img}
+                  alt={s.alt}
+                  widths={[480, 760]}
+                  sizes="(max-width: 900px) 100vw, 25vw"
+                />
+              </div>
+              <div class="panel-overlay" />
+              <div class="panel-content">
+                <span class="panel-num">{s.num}</span>
+                <div class="panel-body">
+                  <h3>{s.title}</h3>
+                  <div class="panel-desc-wrap">
+                    <p>{s.desc}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- COMPLIANCE & THE IMPORTATION ICEBERG (Swiss Editorial Monograph) -->
+    <section id="compliance" class="section grid-surface">
+      <div class="container">
+        <div class="compliance-header reveal">
+          <div>
+            <span class="eyebrow">COMPLIANCE-AS-A-SERVICE</span>
+            <h2>
+              The Iceberg Of Philippines Importation:<br />
+              What You See vs. What We Manage
+            </h2>
+          </div>
+          <p class="compliance-lead">
+            On the surface, importing looks straightforward. Beneath the waterline lies a complex
+            Philippine regulatory ecosystem that H&amp;CO. engineers and safeguards end to end.
+          </p>
+        </div>
+
+        <div class="compliance-editorial">
+          <!-- Left column: Clean unencumbered photograph + understated typographic surface flow -->
+          <div class="compliance-visual-col">
+            <figure class="compliance-frame reveal-img">
+              <Image
+                src={compliancePort}
+                alt="Blue-hour view of international maritime container terminal and calm reflective water"
+                widths={[540, 960]}
+                sizes="(max-width: 980px) 92vw, 480px"
+                class="compliance-photo"
+              />
+            </figure>
+
+            <div class="surface-ledger reveal" style="--delay: 120ms">
+              <div class="ledger-kicker">
+                <span>Above The Waterline</span>
+                <span class="ledger-kicker-muted">What Clients See</span>
+              </div>
+              <ol class="surface-list">
+                {
+                  surfaceSteps.map((s) => (
+                    <li>
+                      <span class="surface-num">{s.num}</span>
+                      <span class="surface-label">{s.label}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+              <p class="surface-caption">
+                Smooth arrival to shelf depends on proactive customs and regulatory defense underneath.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right column: Beneath the Waterline — Editorial Specification Ledger -->
+          <div class="compliance-ledger-col reveal" style="--delay: 100ms">
+            <div class="ledger-head">
+              <span>Beneath The Waterline</span>
+              <span class="ledger-count">04 Core Regulatory Layers</span>
+            </div>
+
+            <ol class="beneath-list reveal-stagger">
+              {
+                beneath.map((item, idx) => (
+                  <li class="beneath-row">
+                    <span class="beneath-num">0{idx + 1}</span>
+                    <div class="beneath-body">
+                      <div class="beneath-title-row">
+                        <h3>{item.title}</h3>
+                        <span class="beneath-scope">{item.tag}</span>
+                      </div>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <div class="ledger-foot">
+              <p class="ledger-assurance">
+                <strong>Zero-Surprise Clearance Protocol</strong> — Licensed B.O.C. Brokerage,
+                multi-agency liaison, and continuous risk retainer.
+              </p>
+              <a href="#contact" class="editorial-link">
+                <span>De-risk your imports</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPLY CHAIN STRATEGY & 5-STAGE LIFECYCLE -->
+    <section id="lifecycle" class="section lifecycle-section">
+      <div class="container">
+        <div class="lifecycle-top reveal">
+          <div class="lifecycle-heading">
+            <span class="eyebrow eyebrow--light">THE H&amp;CO. PARADIGM</span>
+            <h2>From Functional Logistics To Strategic Supply Chain Partnership</h2>
+          </div>
+
+          <dl class="paradigm-editorial">
+            <div class="paradigm-row">
+              <dt>
+                <span class="paradigm-num">01</span>
+                <span>Logistics — The Function</span>
+              </dt>
+              <dd>
+                Executes physical freight movement, customs adherence, and port clearance from Point A
+                to Point B.
+              </dd>
+            </div>
+            <div class="paradigm-row paradigm-row--strategy">
+              <dt>
+                <span class="paradigm-num">02</span>
+                <span>Supply Chain — The Strategy</span>
+              </dt>
+              <dd>
+                Ensures those points are the most profitable, resilient, and scalable places for your
+                business to grow.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Clean Widescreen Photography + Anchored Architectural Execution Strip -->
+        <div class="strategy-showcase">
+          <figure class="strategy-frame reveal-img">
+            <Image
+              src={strategyHub}
+              alt="Twilight aerial view of an integrated intermodal container terminal and illuminated freight highway"
+              widths={[800, 1440]}
+              sizes="(max-width: 980px) 94vw, 1260px"
+              class="strategy-banner-img"
+            />
+          </figure>
+
+          <div class="execution-rail reveal-stagger">
+            {
+              executionPillars.map((pillar) => (
+                <div class="execution-col">
+                  <span class="execution-code">{pillar.code}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- 5-Stage Horizontal Commercial Lifecycle Rail -->
+        <div class="lifecycle-pipeline reveal">
+          <div class="pipeline-header">
+            <span class="pipeline-eyebrow">5-STAGE COMMERCIAL LIFECYCLE</span>
+            <span class="pipeline-sub">Discovery to Leverage</span>
+          </div>
+
+          <ol class="lifecycle-rail reveal-stagger">
+            {
+              lifecycle.map((l, idx) => (
+                <li class:list={['stage-col', { 'is-final': idx === lifecycle.length - 1 }]}>
+                  <span class="stage-num">{l.num}</span>
+                  <h3>{l.step}</h3>
+                  <p>{l.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & TEAM SECTION -->
+    <section id="team" class="section grid-surface">
+      <div class="container">
+        <div class="services-header reveal">
+          <div>
+            <span class="eyebrow">OUR PEOPLE</span>
+            <h2>The Leadership &amp; Team Behind Every Shipment</h2>
+          </div>
+          <p class="services-aside">
+            Structured across dedicated Business Development, Pricing, Customs Brokerage, and Key
+            Account Management in Pasay City.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <figure class="team-banner reveal-img">
+            <Image
+              src={team}
+              alt="H&CO. International Logistics Corporation team"
+              widths={[600, 940]}
+              sizes="(max-width: 900px) 92vw, 580px"
+            />
+            <figcaption>
+              <strong>H&amp;CO. International Logistics Corporation</strong>
+              <span>Celebrating 5 Years of Predictive Partnership &amp; Shared Growth</span>
+            </figcaption>
+          </figure>
+
+          <div class="leaders reveal-stagger">
+            {
+              people.map((p) => (
+                <article class="leader-card">
+                  <Image src={p.img} alt={p.name} width={160} height={160} class="leader-avatar" />
+                  <div class="leader-info">
+                    <span class="leader-role">{p.role}</span>
+                    <h3>{p.name}</h3>
+                    <p>{p.note}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="contact-bg" aria-hidden="true">
+        <Image src={contactPort} alt="" widths={[960, 1400]} sizes="100vw" />
+      </div>
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow eyebrow--light">LET'S CONNECT</span>
+          <h2>Ready To De-Risk Your Upcoming Import Pipelines?</h2>
+          <p>
+            Speak directly with our commercial and customs brokerage specialists in Pasay City, or
+            meet us at E-Commerce Expo Philippines 2026 at SMX Convention Center Aura, Taguig.
+          </p>
+          <div class="hero-ctas">
+            <a href={`mailto:${company.email}`} class="btn btn--brand">
+              Email {company.email}
+            </a>
+            <a href={`tel:${company.phones[0].replace(/\s/g, '')}`} class="btn btn--text">
+              Call {company.phones[0]} →
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-row">
+            <span class="c-label">Headquarters</span>
+            <strong>{company.name}</strong>
+            <span>{company.address}</span>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">Direct Lines</span>
+            <a href={`tel:${company.phones[0].replace(/\s/g, '')}`}>{company.phones[0]}</a>
+            <a href={`tel:${company.phones[1].replace(/\s/g, '')}`}>{company.phones[1]}</a>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">Commercial Inquiries</span>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            <a href={`mailto:${company.presidentEmail}`}>{company.presidentEmail}</a>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">Official Channels</span>
+            <div class="c-links">
+              <a href={company.website} target="_blank" rel="noopener">hcologistics.ph ↗</a>
+              <a href={company.facebook} target="_blank" rel="noopener">facebook.com/hcologistics ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand">
+        <Image src={hcoLogo} alt="H&CO. Logo" width={88} height={104} class="brand-logo brand-logo--footer" />
+        <span class="brand-meta">
+          <strong>H&amp;CO.</strong>
+          <span>International Logistics</span>
+        </span>
+      </a>
+      <p>© {year} {company.name}. All rights reserved.</p>
+      <p class="footer-motto">{company.tagline}</p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ================= HEADER ================= */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    padding: 1.25rem 0;
+    color: #fff;
+    transition: background 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+  }
+  .site-header.scrolled,
+  .site-header.nav-open {
+    background: rgba(4, 16, 30, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 0.85rem 0;
+    box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.65);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 2px 10px rgba(8, 187, 229, 0.28));
+    transition: height 0.25s ease;
+  }
+  .site-header.scrolled .brand-logo {
+    height: 38px;
+  }
+  .brand-logo--footer {
+    height: 40px;
+  }
+  .brand-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    padding-left: 0.7rem;
+  }
+  .brand-meta strong {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .brand-meta span {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+    margin-top: 0.12rem;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-family: var(--font-head);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .desktop-nav a {
+    position: relative;
+    color: rgba(255, 255, 255, 0.78);
+    padding-block: 0.25rem;
+    transition: color 0.25s ease;
+  }
+  .desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: var(--brand-cyan);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .desktop-nav a:hover,
+  .desktop-nav a.is-active {
+    color: #fff;
+  }
+  .desktop-nav a:hover::after,
+  .desktop-nav a.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  .social-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .social-pills a {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-head);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.9);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .social-pills a:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-cyan);
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    padding: 0.35rem 0.2rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+  }
+  .menu-bars {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .menu-bars span {
+    display: block;
+    width: 18px;
+    height: 1.8px;
+    background: #fff;
+    transform-origin: center;
+    transition: transform 0.32s var(--ease-out-expo), opacity 0.2s ease;
+  }
+  .site-header.nav-open .menu-bars span:nth-child(1) {
+    transform: translateY(5.8px) rotate(45deg);
+  }
+  .site-header.nav-open .menu-bars span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .site-header.nav-open .menu-bars span:nth-child(3) {
+    transform: translateY(-5.8px) rotate(-45deg);
+  }
+
+  .menu-drawer {
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(4, 16, 30, 0.98);
+    transition: max-height 0.4s var(--ease-out-expo), border-color 0.3s ease;
+    border-top: 0 solid rgba(255, 255, 255, 0.08);
+  }
+  .menu-drawer.is-open {
+    max-height: 360px;
+    border-top-width: 1px;
+  }
+  .drawer-inner {
+    padding: 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .drawer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .drawer-links a:hover {
+    color: var(--brand-cyan);
+  }
+  .drawer-contact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .drawer-tag {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  @media (max-width: 980px) {
+    .desktop-nav {
+      display: none;
+    }
+  }
+
+  /* ================= HERO ================= */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: stretch;
+    color: #fff;
+    background: var(--navy-950);
+    overflow: hidden;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    filter: saturate(1.08) contrast(1.05);
+    animation: heroZoom 1.9s var(--ease-out-expo) both;
+  }
+  @keyframes heroZoom {
+    from {
+      transform: scale(1.07);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .hero-anim {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: heroFadeUp 0.9s var(--ease-out-expo) var(--h-delay, 0ms) forwards;
+  }
+  @keyframes heroFadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg-img,
+    .hero-anim {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4, 18, 34, 0.92) 0%,
+        rgba(5, 25, 46, 0.76) 46%,
+        rgba(5, 25, 46, 0.28) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(4, 16, 30, 0.55) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(4, 16, 30, 0.88) 100%
+      );
+  }
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(7.5rem, 13vw, 10rem);
+    padding-bottom: 2.4rem;
+    gap: 3.5rem;
+  }
+  .hero-content {
+    max-width: 650px;
+  }
+  .hero h1 {
+    font-size: clamp(2.35rem, 4.9vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+  }
+  .hero-sub {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .hero-partners {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .partners-caption {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.04em;
+  }
+  .partners-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.6rem;
+  }
+  .partners-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .partners-list strong {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .partners-list span {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  /* ================= BRAND TICKER RIBBON ================= */
+  .brand-ribbon {
+    background: linear-gradient(90deg, #0669aa 0%, #0494cb 50%, #08bbe5 100%);
+    color: #fff;
+    overflow: hidden;
+    padding: 0.95rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .ribbon-track {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    white-space: nowrap;
+    width: max-content;
+    padding-inline: 1rem;
+    animation: marqueeScroll 34s linear infinite;
+    will-change: transform;
+  }
+  .brand-ribbon:hover .ribbon-track {
+    animation-play-state: paused;
+  }
+  @keyframes marqueeScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon-track {
+      animation: none;
+    }
+  }
+  .ribbon-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ribbon-item b {
+    font-weight: 700;
+  }
+  .plus {
+    font-style: normal;
+    opacity: 0.75;
+    font-weight: 400;
+  }
+
+  /* ================= OUR STORY ================= */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: clamp(2rem, 4.5vw, 4.2rem);
+    align-items: stretch;
+  }
+  .story-tall {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 460px;
+    background: var(--navy-900);
+  }
+  .story-tall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+  .story-tall:hover img {
+    transform: scale(1.035);
+  }
+  .story-badge {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    background: rgba(4, 16, 30, 0.88);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 0.85rem 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-left: 3px solid var(--brand-cyan);
+  }
+  .story-badge strong {
+    font-family: var(--font-head);
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .story-badge span {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .story-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+  }
+  .story-right h2 {
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    line-height: 1.22;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+  .story-subgrid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+  .story-small {
+    margin: 0;
+    overflow: hidden;
+    min-height: 230px;
+  }
+  .story-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+  .story-small:hover img {
+    transform: scale(1.04);
+  }
+  .story-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .story-copy p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+  .story-vow {
+    font-size: 0.85rem !important;
+    color: var(--ink) !important;
+    border-left: 2px solid var(--brand-blue);
+    padding-left: 0.75rem;
+  }
+
+  @media (max-width: 920px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+    }
+    .story-tall {
+      min-height: 340px;
+    }
+  }
+  @media (max-width: 600px) {
+    .story-subgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= OUR SERVICES (4-COLUMN FULL-BLEED STRIP) ================= */
+  .services-section {
+    padding-top: 2rem;
+  }
+  .services-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.75rem;
+  }
+  .services-header h2 {
+    font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+    line-height: 1.2;
+  }
+  .services-aside {
+    max-width: 320px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .services-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 450px;
+  }
+  .service-panel {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    min-height: 440px;
+    display: flex;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .service-panel:last-child {
+    border-right: 0;
+  }
+  .panel-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .panel-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+  .service-panel:hover .panel-bg img {
+    transform: scale(1.06);
+  }
+  .panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 22, 42, 0.35) 0%,
+      rgba(6, 22, 42, 0.2) 45%,
+      rgba(4, 16, 30, 0.88) 100%
+    );
+  }
+  .panel-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(8, 187, 229, 0.9) 0%,
+      rgba(4, 148, 203, 0.92) 48%,
+      rgba(6, 105, 170, 0.96) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-smooth);
+  }
+  /* Card 02 featured brand gradient + smooth hover crossfade on all cards */
+  .service-panel.is-featured .panel-overlay::after,
+  .service-panel:hover .panel-overlay::after {
+    opacity: 1;
+  }
+  .services-strip:hover .service-panel.is-featured:not(:hover) .panel-overlay::after {
+    opacity: 0;
+  }
+  .panel-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 1.75rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-num {
+    font-family: var(--font-head);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .service-panel:hover .panel-num {
+    transform: translateY(-2px);
+  }
+  .panel-body {
+    margin-top: auto;
+    transform: translateY(0);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .service-panel:hover .panel-body {
+    transform: translateY(-6px);
+  }
+  .panel-body h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .panel-desc-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.48s var(--ease-out-expo),
+      opacity 0.4s var(--ease-smooth);
+  }
+  .panel-desc-wrap p {
+    overflow: hidden;
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .service-panel.is-featured .panel-desc-wrap,
+  .service-panel:hover .panel-desc-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .services-strip:hover .service-panel.is-featured:not(:hover) .panel-desc-wrap {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  @media (max-width: 1020px) {
+    .services-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .service-panel {
+      min-height: 360px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  }
+  @media (max-width: 580px) {
+    .services-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= COMPLIANCE & ICEBERG (SWISS EDITORIAL) ================= */
+  .compliance-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: 3.25rem;
+  }
+  .compliance-header h2 {
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    line-height: 1.18;
+    max-width: 660px;
+  }
+  .compliance-lead {
+    max-width: 390px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.68;
+  }
+
+  .compliance-editorial {
+    display: grid;
+    grid-template-columns: 0.84fr 1.16fr;
+    gap: clamp(2.5rem, 5vw, 4.75rem);
+    align-items: start;
+  }
+
+  .compliance-visual-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .compliance-frame {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.35;
+    background: var(--navy-950);
+  }
+  .compliance-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    transition: transform 0.95s var(--ease-out-expo);
+  }
+  .compliance-frame:hover .compliance-photo {
+    transform: scale(1.035);
+  }
+
+  .surface-ledger {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1.15rem;
+  }
+  .ledger-kicker {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ledger-kicker-muted {
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .surface-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 1.25rem;
+  }
+  .surface-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .surface-num {
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brand-cobalt);
+    font-variant-numeric: tabular-nums;
+  }
+  .surface-caption {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .compliance-ledger-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .ledger-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--font-head);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ledger-count {
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .beneath-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .beneath-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    gap: 1rem;
+    padding: 1.65rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.38s var(--ease-out-expo);
+  }
+  .beneath-row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--brand-blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .beneath-row:hover {
+    padding-left: 0.65rem;
+  }
+  .beneath-row:hover::after {
+    transform: scaleX(1);
+  }
+  .beneath-num {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #9aa9ba;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+  }
+  .beneath-row:hover .beneath-num {
+    color: var(--brand-blue);
+  }
+  .beneath-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+    margin-bottom: 0.45rem;
+  }
+  .beneath-body h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .beneath-scope {
+    font-family: var(--font-head);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--brand-cobalt);
+  }
+  .beneath-body p {
+    font-size: 0.88rem;
+    line-height: 1.66;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .ledger-foot {
+    margin-top: 1.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+  .ledger-assurance {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+  .ledger-assurance strong {
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-weight: 600;
+  }
+  .editorial-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-head);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 0.25rem;
+    border-bottom: 1.5px solid var(--brand-blue);
+    transition: color 0.25s ease, gap 0.32s var(--ease-out-expo);
+  }
+  .editorial-link svg {
+    transition: transform 0.32s var(--ease-out-expo);
+  }
+  .editorial-link:hover {
+    color: var(--brand-cobalt);
+  }
+  .editorial-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 980px) {
+    .compliance-editorial {
+      grid-template-columns: 1fr;
+    }
+    .compliance-frame {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 620px) {
+    .surface-list {
+      grid-template-columns: 1fr;
+    }
+    .beneath-row {
+      grid-template-columns: 2.3rem 1fr;
+    }
+  }
+
+  /* ================= LIFECYCLE / STRATEGY (ARCHITECTURAL MONOGRAPH) ================= */
+  .lifecycle-section {
+    background: var(--navy-900);
+    color: #fff;
+  }
+  .lifecycle-top {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: end;
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    margin-bottom: 3.25rem;
+  }
+  .lifecycle-heading h2 {
+    font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .paradigm-editorial {
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .paradigm-row {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .paradigm-row dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    font-family: var(--font-head);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.56);
+  }
+  .paradigm-num {
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .paradigm-row dd {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .paradigm-row--strategy dt {
+    color: #fff;
+  }
+  .paradigm-row--strategy .paradigm-num {
+    color: var(--brand-cyan);
+  }
+  .paradigm-row--strategy dd {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .strategy-showcase {
+    margin-bottom: 3.75rem;
+  }
+  .strategy-frame {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 21 / 8.5;
+    min-height: 280px;
+    background: var(--navy-950);
+  }
+  .strategy-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    transition: transform 1s var(--ease-out-expo);
+  }
+  .strategy-frame:hover .strategy-banner-img {
+    transform: scale(1.03);
+  }
+
+  .execution-rail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .execution-col {
+    position: relative;
+    padding: 1.55rem 1.75rem 1.65rem 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .execution-col:not(:first-child) {
+    padding-left: 1.75rem;
+  }
+  .execution-col:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .execution-col::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--brand-cyan);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .execution-col:hover::before {
+    transform: scaleX(1);
+  }
+  .execution-code {
+    font-family: var(--font-head);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--brand-cyan);
+    margin-bottom: 0.15rem;
+  }
+  .execution-col h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .execution-col p {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.58;
+  }
+
+  .lifecycle-pipeline {
+    padding-top: 0.25rem;
+  }
+  .pipeline-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .pipeline-eyebrow {
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .pipeline-sub {
+    font-family: var(--font-head);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.46);
+  }
+
+  .lifecycle-rail {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .stage-col {
+    position: relative;
+    padding: 1.75rem 1.5rem 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: opacity 0.32s ease;
+  }
+  .stage-col:not(:first-child) {
+    padding-left: 1.4rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .stage-col::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--brand-cyan);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .stage-col:hover::before,
+  .stage-col.is-final::before {
+    transform: scaleX(1);
+  }
+  .lifecycle-rail:hover .stage-col.is-final:not(:hover)::before {
+    transform: scaleX(0);
+  }
+  .lifecycle-rail:hover .stage-col:not(:hover) {
+    opacity: 0.55;
+  }
+  .stage-num {
+    font-family: var(--font-head);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.34);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.55rem;
+    transition: color 0.32s ease, transform 0.38s var(--ease-out-expo);
+  }
+  .stage-col:hover .stage-num,
+  .stage-col.is-final .stage-num {
+    color: var(--brand-cyan);
+  }
+  .lifecycle-rail:hover .stage-col.is-final:not(:hover) .stage-num {
+    color: rgba(255, 255, 255, 0.34);
+  }
+  .stage-col:hover .stage-num {
+    transform: translateY(-2px);
+  }
+  .stage-col h3 {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .stage-col p {
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  @media (max-width: 1080px) {
+    .lifecycle-top {
+      grid-template-columns: 1fr;
+    }
+    .lifecycle-rail {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 1.5rem;
+    }
+    .stage-col:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 780px) {
+    .execution-rail {
+      grid-template-columns: 1fr;
+    }
+    .execution-col,
+    .execution-col:not(:first-child) {
+      padding: 1.25rem 0;
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .execution-col:last-child {
+      border-bottom: 0;
+    }
+    .strategy-frame {
+      aspect-ratio: 16 / 10;
+    }
+    .lifecycle-rail {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stage-col:not(:first-child) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 540px) {
+    .lifecycle-rail {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= TEAM ================= */
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+  .team-banner {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-900);
+  }
+  .team-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .team-banner:hover img {
+    transform: scale(1.03);
+  }
+  .team-banner figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, transparent, rgba(4, 16, 30, 0.92));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .team-banner figcaption strong {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+  }
+  .team-banner figcaption span {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .leaders {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .leader-card {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.35s var(--ease-smooth),
+      transform 0.35s var(--ease-out-expo);
+  }
+  .leader-card:hover {
+    border-color: var(--brand-blue);
+    box-shadow: 0 18px 36px -22px rgba(6, 105, 170, 0.28);
+    transform: translateY(-2px);
+  }
+  .leader-avatar {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    object-position: center 18%;
+    flex: none;
+    background: var(--navy-900);
+    border-radius: 4px;
+  }
+  .leader-initials {
+    display: grid;
+    place-items: center;
+  }
+  .leader-role {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-cobalt);
+    margin-bottom: 0.2rem;
+  }
+  .leader-info h3 {
+    font-size: 1.04rem;
+    margin-bottom: 0.3rem;
+  }
+  .leader-info p {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 920px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= CONTACT ================= */
+  .contact-section {
+    position: relative;
+    background: var(--navy-950);
+    color: #fff;
+    padding: clamp(4.5rem, 8vw, 6.5rem) 0;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .contact-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+  }
+  .contact-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4, 16, 30, 0.95), rgba(7, 25, 45, 0.85));
+  }
+  .contact-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .contact-copy h2 {
+    font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+    margin-bottom: 1.1rem;
+  }
+  .contact-copy p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.96rem;
+    margin-bottom: 2rem;
+    max-width: 520px;
+  }
+  .contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 3px solid var(--brand-cyan);
+    padding: 2rem;
+    display: grid;
+    gap: 1.35rem;
+  }
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.9rem;
+  }
+  .c-label {
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brand-cyan);
+    margin-bottom: 0.15rem;
+  }
+  .contact-row a {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .contact-row a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .c-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= FOOTER ================= */
+  .site-footer {
+    background: #020913;
+    color: rgba(255, 255, 255, 0.62);
+    padding: 1.75rem 0;
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .site-footer .brand {
+    color: #fff;
+  }
+  .footer-motto {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-head);
+    font-weight: 600;
+  }
+</style>
